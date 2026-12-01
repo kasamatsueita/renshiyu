@@ -51,6 +51,7 @@
     }
   </style>
 </head>
+
 <body>
   <div class="bar">
     <span>ミニ雑貨店</span>
@@ -134,71 +135,7 @@ const cart = loadCart();
 
     item.addEventListener("click", function () {
     console.log(products[i].name + "がクリックされた");
-  });
-
-  const shop = document.getElementById("shop");
-const cartList = document.getElementById("cart-list");
-const cartCount = document.getElementById("cart-count");
-const totalText = document.getElementById("total");
-const cart = [];
-
-function showCart() {
-  cartList.innerHTML = "";
-  let total = 0;
-
-  for (let i = 0; i < cart.length; i++) {
-    const line = document.createElement("li");
-    line.textContent = `${cart[i].name} ${cart[i].price}円`;
-    cartList.appendChild(line);
-    total = total + cart[i].price;
-  }
-
-  cartCount.textContent = `カート: ${cart.length}点`;
-  totalText.textContent = `合計: ${total}円`;
-}
-
-for (let i = 0; i < products.length; i++) {
-  const item = document.createElement("div");
-  item.className = "item";
-
-  const row = document.createElement("div");
-  row.className = "row";
-
-  const name = document.createElement("span");
-  name.textContent = products[i].name;
-
-  const price = document.createElement("span");
-  price.textContent = `${products[i].price}円`;
-
-  const button = document.createElement("button");
-  button.textContent = "カートに入れる";
-  button.addEventListener("click", function () {
-    cart.push(products[i]);
-    showCart();
-  });
-
-  row.appendChild(name);
-  row.appendChild(price);
-  item.appendChild(row);
-  item.appendChild(button);
-  shop.appendChild(item);
-}
-
-showCart();
-
-    const remove = document.createElement("button");
-    remove.textContent = "取り消す";
-    remove.addEventListener("click", function () {
-      cart.splice(i, 1);
-      showCart();
-    });
-    line.appendChild(remove);
-
-  if (total >= 1000) {
-    totalText.textContent = `合計: ${total}円（送料無料）`;
-  } else {
-    totalText.textContent = `合計: ${total}円`;
-  }
+  });  
   </script>
 </body>
 </html>
