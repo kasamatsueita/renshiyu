@@ -51,7 +51,6 @@
     }
   </style>
 </head>
-
 <body>
   <div class="bar">
     <span>ミニ雑貨店</span>
@@ -132,6 +131,10 @@ const cart = loadCart();
 
 //保存する
     saveCart();
+
+    item.addEventListener("click", function () {
+    console.log(products[i].name + "がクリックされた");
+  });  
   </script>
 </body>
 </html>
