@@ -91,6 +91,47 @@ for (let i = 0; i < products.length; i++) {
   item.appendChild(row);
   shop.appendChild(item);
 }
+
+    const remove = document.createElement("button");
+    remove.textContent = "取り消す";
+    remove.addEventListener("click", function () {
+      cart.splice(i, 1);
+      showCart();
+    });
+    line.appendChild(remove);
+
+      if (total >= 1000) {
+    totalText.textContent = `合計: ${total}円（送料無料）`;
+  } else {
+    totalText.textContent = `合計: ${total}円`;
+  }
+  //保存
+      saveCart();
+
+  document.getElementById("clear-cart").addEventListener("click", function () {
+  cart.length = 0;
+  localStorage.removeItem(cartKey);
+  showCart();
+});
+
+const cartKey = "shop-cart";
+
+function loadCart() {
+  const saved = localStorage.getItem(cartKey);
+  if (saved === null) {
+    return [];
+  }
+  return JSON.parse(saved);
+}
+
+function saveCart() {
+  localStorage.setItem(cartKey, JSON.stringify(cart));
+}
+
+const cart = loadCart();
+
+//保存する
+    saveCart();
   </script>
 </body>
 </html>
